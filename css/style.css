@@ -830,3 +830,242 @@ a:hover {
     gap: 14px;
   }
 }
+
+/* ==========================================
+   상단 주요 지수·환율 슬라이드 티커
+   ========================================== */
+   .market-ticker-bar {
+    width: 100%;
+    max-width: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    overflow: hidden;
+    overflow-x: clip;
+    position: relative;
+    touch-action: pan-y;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2%, #000 98%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 2%, #000 98%, transparent 100%);
+  }
+  
+  .market-ticker-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  
+  .market-ticker-track.is-running {
+    animation: baedangsemTickerScroll 52s linear infinite;
+  }
+  
+  .market-ticker-bar:hover .market-ticker-track,
+  .market-ticker-bar.is-paused .market-ticker-track {
+    animation-play-state: paused;
+  }
+  
+  .ticker-group {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    padding-right: 10px;
+  }
+  
+  .ticker-card {
+    flex: 0 0 auto;
+    width: 184px;
+    height: 68px;
+    background: #f6f7f9;
+    border-radius: 12px;
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  
+  .ticker-card-head {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  
+  .ticker-flag {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: block;
+  }
+  
+  .ticker-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+  }
+  
+  .ticker-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #8b95a1;
+    margin-left: 1px;
+  }
+  
+  .ticker-status::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #b0b8c1;
+    display: inline-block;
+  }
+  
+  .ticker-status.is-live::before {
+    background: #22c55e;
+  }
+  
+  .ticker-card-body {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  
+  .ticker-metrics {
+    min-width: 0;
+  }
+  
+  .ticker-price {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .ticker-diff {
+    margin-top: 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .ticker-diff.is-up {
+    color: #e53935;
+  }
+  
+  .ticker-diff.is-down {
+    color: #1e88e5;
+  }
+  
+  .ticker-diff.is-flat {
+    color: #6b7280;
+  }
+  
+  .ticker-arrow {
+    font-size: 8.5px;
+    margin-right: 2px;
+  }
+  
+  .ticker-chart-wrap {
+    width: 54px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  
+  .ticker-sparkline {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  
+  /* 로딩 스켈레톤 (화면 밀림 방지) */
+  .ticker-skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: tickerSkeletonPulse 1.4s ease infinite;
+  }
+  
+  @keyframes baedangsemTickerScroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  
+  @keyframes tickerSkeletonPulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  /* 모바일 티커 최적화 (기존 768px 브레이크포인트 일치) */
+  @media (max-width: 768px) {
+    .market-ticker-bar {
+      padding: 6px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    }
+  
+    .market-ticker-bar + main .hero {
+      padding: 16px 0 14px;
+    }
+  
+    .ticker-group {
+      gap: 8px;
+      padding-right: 8px;
+    }
+  
+    .ticker-card {
+      width: 164px;
+      height: 62px;
+      padding: 7px 9px;
+      border-radius: 10px;
+    }
+  
+    .ticker-flag {
+      width: 14px;
+      height: 14px;
+    }
+  
+    .ticker-name {
+      font-size: 11.5px;
+    }
+  
+    .ticker-status {
+      font-size: 10px;
+    }
+  
+    .ticker-price {
+      font-size: 14px;
+    }
+  
+    .ticker-diff {
+      font-size: 9.8px;
+    }
+  
+    .ticker-chart-wrap {
+      width: 44px;
+      height: 22px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .market-ticker-track.is-running {
+      animation: none;
+    }
+    .market-ticker-bar {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
