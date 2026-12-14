@@ -858,9 +858,14 @@ a:hover {
     animation: baedangsemTickerScroll 52s linear infinite;
   }
   
-  .market-ticker-bar:hover .market-ticker-track,
   .market-ticker-bar.is-paused .market-ticker-track {
     animation-play-state: paused;
+  }
+  
+  @media (hover: hover) and (pointer: fine) {
+    .market-ticker-bar:hover .market-ticker-track {
+      animation-play-state: paused;
+    }
   }
   
   .ticker-group {

@@ -235,19 +235,11 @@ function createFlagSvg(flag, uid) {
   
     renderSkeleton(trackEl);
   
-    let touchTimer = null;
-    const pauseTicker = () => {
-      clearTimeout(touchTimer);
-      barEl.classList.add('is-paused');
-    };
-    const resumeTicker = () => {
-      clearTimeout(touchTimer);
-      touchTimer = setTimeout(() => {
-        barEl.classList.remove('is-paused');
-      }, 1200);
-    };
+    const pauseTicker = () => barEl.classList.add('is-paused');
+    const resumeTicker = () => barEl.classList.remove('is-paused');
   
     barEl.addEventListener('touchstart', pauseTicker, { passive: true });
+    barEl.addEventListener('touchmove', resumeTicker, { passive: true });
     barEl.addEventListener('touchend', resumeTicker, { passive: true });
     barEl.addEventListener('touchcancel', resumeTicker, { passive: true });
   
@@ -267,7 +259,7 @@ function createFlagSvg(flag, uid) {
           isRendered = true;
         }
       } catch (err) {
-        console.warn('[배당셈 지수 티커] 데이터를 불러오지 못했습니다:', err);
+        console.warn('[배당셈 지수] 데이터를 불러오지 못했습니다:', err);
         if (isInitial) {
           barEl.style.display = 'none';
         }
